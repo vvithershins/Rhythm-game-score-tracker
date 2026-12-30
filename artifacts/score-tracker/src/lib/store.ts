@@ -11,6 +11,7 @@ export interface Entry {
   score: number;
   streak: number;
   misses: number | null;
+  notesHit: number | null; // total notes hit; null when not entered
   fullCombo: boolean;
   fun: number; // 1-5
   notes: string;
@@ -30,6 +31,7 @@ export interface Chart {
   bestPercent: number;
   bestScore: number;
   bestStreak: number;
+  bestNotesHit: number | null;
   latest: Entry;
   fun: number; // most recent fun rating
   fullCombo: boolean;
@@ -105,7 +107,9 @@ export async function logIn(username: string, password: string): Promise<string>
 export const currentUser = (): string | null => read<string | null>(SESSION, null);
 export const logOut = () => localStorage.removeItem(SESSION);
 
-export const loadEntries = (user: string): Entry[] => read<Entry[]>(entriesKey(user), []);
+// Scores saved before total notes hit existed have no value for it.
+export const loadEntries = (user: string): Entry[] =>
+  read<Entry[]>(entriesKey(user), []).map((e) => ({ ...e, notesHit: e.notesHit ?? null }));
 
 const norm = (s: string) => s.trim().toLowerCase();
 
@@ -177,6 +181,10 @@ export function toCharts(entries: Entry[]): Chart[] {
         bestScore: Math.max(...history.map((e) => e.score)),
         bestStreak: Math.max(...history.map((e) => e.streak)),
         latest,
+        bestNotesHit: history.reduce<number | null>(
+          (best, e) => (e.notesHit === null ? best : Math.max(best ?? 0, e.notesHit)),
+          null,
+        ),
         fun: latest.fun,
         fullCombo: history.some((e) => e.fullCombo),
       };

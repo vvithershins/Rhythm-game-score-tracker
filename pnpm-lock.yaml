@@ -424,8 +424,8 @@ importers:
         specifier: ^6.0.0
         version: 6.0.0
       '@hookform/resolvers':
-        specifier: ^3.10.0
-        version: 3.10.0(react-hook-form@7.92.0(@types/react@19.3.3)(react@19.1.0))
+        specifier: ^5.9.2
+        version: 5.9.2(ajv@8.20.0)(react-hook-form@7.92.0(@types/react@19.3.3)(react@19.1.0))(zod@4.6.7)
       '@radix-ui/react-accordion':
         specifier: ^1.2.4
         version: 1.3.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
@@ -794,11 +794,6 @@ packages:
 
   '@fontsource/bowlby-one@6.0.0':
     resolution: {integrity: sha512-b2YradOi35PuU6VoJPz9/eIT8M58xsAdjL5fAC3+ZCT6Tio87gTF8OXjyJiRwN+jx6zFAIgGOReM/bM/HEEKxA==}
-
-  '@hookform/resolvers@3.10.0':
-    resolution: {integrity: sha512-79Dv+3mDF7i+2ajj7SkypSKHhl1cbln1OGavqrsF7p6mbUv11xpqpacPsGDCTRvCSjEEIez2ef1NveSVL3b0Ag==}
-    peerDependencies:
-      react-hook-form: ^7.0.0
 
   '@hookform/resolvers@5.9.2':
     resolution: {integrity: sha512-RtjTnZqsC38s4NKp2XO3fD8IA5uyN4tB7McQ5C6uiMPcV+WWO8F+wVa3e+BXUpH2ScgxghAlwFRMVqjT9WChAQ==}
@@ -3507,10 +3502,6 @@ snapshots:
   '@fontsource-variable/martian-mono@6.0.2': {}
 
   '@fontsource/bowlby-one@6.0.0': {}
-
-  '@hookform/resolvers@3.10.0(react-hook-form@7.92.0(@types/react@19.3.3)(react@19.1.0))':
-    dependencies:
-      react-hook-form: 7.92.0(@types/react@19.3.3)(react@19.1.0)
 
   '@hookform/resolvers@5.9.2(ajv@8.20.0)(react-hook-form@7.92.0(@types/react@19.3.3)(react@19.1.0))(zod@4.6.7)':
     dependencies:

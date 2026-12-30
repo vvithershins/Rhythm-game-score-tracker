@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { Link } from 'wouter';
-import { z } from 'zod/v3';
+import { z } from 'zod';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { OptionField, SuggestField } from '@/components/fields';
@@ -27,6 +27,7 @@ const schema = z.object({
   score: z.string().refine(isWhole, 'Enter the score as a whole number.'),
   streak: z.string().refine(isWhole, 'Enter the streak as a whole number.'),
   misses: z.string().refine((s) => !s.trim() || isWhole(s), 'Enter a whole number or leave it blank.'),
+  notesHit: z.string().refine((s) => !s.trim() || isWhole(s), 'Enter a whole number or leave it blank.'),
   fullCombo: z.boolean(),
   fun: z.number().min(1, 'Pick a fun rating.').max(5),
   notes: z.string(),
@@ -96,6 +97,7 @@ function ScoreForm({ prefill, onSaved }: { prefill: Chart | undefined; onSaved: 
       score: '',
       streak: '',
       misses: '',
+      notesHit: '',
       fullCombo: false,
       fun: 0,
       notes: '',
@@ -146,6 +148,7 @@ function ScoreForm({ prefill, onSaved }: { prefill: Chart | undefined; onSaved: 
         score: Number(parseWhole(values.score)),
         streak: Number(parseWhole(values.streak)),
         misses: values.misses.trim() ? Number(parseWhole(values.misses)) : null,
+        notesHit: values.notesHit.trim() ? Number(parseWhole(values.notesHit)) : null,
       });
       // `charts` is still the list from before this save.
       onSaved({ entry, previous: charts.find((c) => c.key === chartKey(entry)) });
@@ -154,7 +157,7 @@ function ScoreForm({ prefill, onSaved }: { prefill: Chart | undefined; onSaved: 
     }
   });
 
-  const numeric = (name: 'percent' | 'score' | 'streak' | 'misses', label: string, placeholder: string, big = false) => (
+  const numeric = (name: 'percent' | 'score' | 'streak' | 'misses' | 'notesHit', label: string, placeholder: string, big = false) => (
     <FormField
       control={form.control}
       name={name}
@@ -268,6 +271,7 @@ function ScoreForm({ prefill, onSaved }: { prefill: Chart | undefined; onSaved: 
                 {numeric('percent', 'Percent of notes hit', '0 to 100', true)}
                 {numeric('score', 'Score', '', true)}
                 {numeric('streak', 'Longest streak', '')}
+                {numeric('notesHit', 'Total notes hit (optional)', '')}
                 {numeric('misses', 'Misses (optional)', '')}
                 <FormField
                   control={form.control}
@@ -359,6 +363,7 @@ function ScoreForm({ prefill, onSaved }: { prefill: Chart | undefined; onSaved: 
                 ['Best percent', pct(toBeat.bestPercent)],
                 ['Best score', num(toBeat.bestScore)],
                 ['Best streak', num(toBeat.bestStreak)],
+                ['Most notes hit', toBeat.bestNotesHit === null ? 'Not set' : num(toBeat.bestNotesHit)],
               ].map(([k, value]) => (
                 <div key={k} className="flex justify-between gap-3">
                   <dt>{k}</dt>
@@ -380,9 +385,12 @@ function Result({ entry, previous, onAgain, onDifferent }: Saved & { onAgain: ()
   }, []);
 
   const rows = [
-    { label: 'Notes hit', now: entry.percent, before: previous?.bestPercent, show: pct },
+    { label: 'Accuracy', now: entry.percent, before: previous?.bestPercent, show: pct },
     { label: 'Score', now: entry.score, before: previous?.bestScore, show: num },
     { label: 'Longest streak', now: entry.streak, before: previous?.bestStreak, show: num },
+    ...(entry.notesHit === null
+      ? []
+      : [{ label: 'Total notes hit', now: entry.notesHit, before: previous?.bestNotesHit ?? undefined, show: num }]),
   ].map((r) => ({ ...r, best: r.before !== undefined && r.now > r.before }));
   const best = rows.some((r) => r.best);
 
@@ -419,7 +427,7 @@ function Result({ entry, previous, onAgain, onDifferent }: Saved & { onAgain: ()
           {entry.fullCombo && ', full combo'}
         </p>
       </div>
-      <dl className="relative mt-8 grid max-w-3xl gap-x-8 gap-y-6 sm:grid-cols-3">
+      <dl className="relative mt-8 grid max-w-4xl gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
         {rows.map((r) => (
           <div key={r.label} className="border-t-4 pt-3" style={{ borderColor: r.best ? 'hsl(var(--secondary))' : 'hsl(288 30% 40%)' }}>
             <dt className="text-sm">{r.label}</dt>
