@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { Link } from 'wouter';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { OptionField, SuggestField } from '@/components/fields';
@@ -59,7 +59,9 @@ export default function LogPage() {
     }
   }, [logRequest, saved]);
 
-  useEffect(() => window.scrollTo(0, 0), [saved]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [saved]);
 
   if (saved) {
     return (
@@ -373,7 +375,9 @@ function ScoreForm({ prefill, onSaved }: { prefill: Chart | undefined; onSaved: 
 
 function Result({ entry, previous, onAgain, onDifferent }: Saved & { onAgain: () => void; onDifferent: () => void }) {
   const heading = useRef<HTMLHeadingElement>(null);
-  useEffect(() => heading.current?.focus(), []);
+  useEffect(() => {
+    heading.current?.focus();
+  }, []);
 
   const rows = [
     { label: 'Notes hit', now: entry.percent, before: previous?.bestPercent, show: pct },

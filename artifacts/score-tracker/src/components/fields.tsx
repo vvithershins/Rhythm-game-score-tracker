@@ -1,8 +1,7 @@
 import { useEffect, useId, useRef, useState, type Ref } from 'react';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
 
-const ADD_NEW = '\u0000add-new';
+const ADD_NEW = '__add_new__';
 
 interface Shared {
   value: string;
@@ -71,31 +70,33 @@ export function OptionField({
     );
   }
 
+  // A native select: the Radix one crashed when "add new" swapped it for a text input.
   return (
-    <Select
+    <select
+      {...aria}
+      ref={inputRef as Ref<HTMLSelectElement> | undefined}
+      className="field cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
       value={value}
       disabled={disabled}
-      onValueChange={(next) => {
+      onChange={(e) => {
+        const next = e.target.value;
         if (next === ADD_NEW) {
           setAdding(true);
           onChange('');
-        } else if (next) (onPick ?? onChange)(next);
+        } else (onPick ?? onChange)(next);
       }}
+      data-testid={`select-${name}`}
     >
-      <SelectTrigger {...aria} ref={inputRef} className="h-12 rounded-lg border-2 border-input bg-card px-3.5 text-base shadow-none hover:border-foreground aria-[invalid=true]:border-destructive" data-testid={`select-${name}`}>
-        <SelectValue placeholder={placeholder} />
-      </SelectTrigger>
-      <SelectContent>
-        {options.map((o) => (
-          <SelectItem key={o} value={o} className="min-h-10 text-base">
-            {o}
-          </SelectItem>
-        ))}
-        <SelectItem value={ADD_NEW} className="min-h-10 border-t text-base font-semibold text-primary">
-          {addLabel}
-        </SelectItem>
-      </SelectContent>
-    </Select>
+      <option value="" disabled>
+        {placeholder}
+      </option>
+      {options.map((o) => (
+        <option key={o} value={o}>
+          {o}
+        </option>
+      ))}
+      <option value={ADD_NEW}>{addLabel}</option>
+    </select>
   );
 }
 

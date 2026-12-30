@@ -17,7 +17,9 @@ import SongsPage from '@/pages/songs';
 function Pages() {
   const [location] = useLocation();
   const search = useSearch();
-  useEffect(() => window.scrollTo(0, 0), [location]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location]);
   return (
     <ErrorBoundary resetKey={location}>
       <Switch>
