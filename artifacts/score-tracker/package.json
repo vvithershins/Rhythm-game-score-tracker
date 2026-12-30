@@ -10,6 +10,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {
+    "@clerk/react": "^6.22.4",
     "@fontsource-variable/lexend": "^6.0.1",
     "@fontsource-variable/martian-mono": "^6.0.2",
     "@fontsource/bowlby-one": "^6.0.0",

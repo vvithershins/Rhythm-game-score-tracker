@@ -1,40 +1,17 @@
-import { useEffect, useState } from 'react';
-import { Route, Router as WouterRouter, Switch, useLocation, useSearch } from 'wouter';
-import { ErrorBoundary } from '@/components/error-boundary';
+import { useState } from 'react';
+import { Router as WouterRouter, useLocation } from 'wouter';
+import { Download } from 'lucide-react';
+import { Pages } from '@/components/pages';
 import { Shell } from '@/components/shell';
 import { Toaster } from '@/components/ui/toaster';
 import { toast } from '@/hooks/use-toast';
+import { downloadScores } from '@/lib/export';
 import { message } from '@/lib/format';
 import { JournalProvider } from '@/lib/journal';
-import { currentUser, logOut } from '@/lib/store';
+import { addEntry, currentUser, deleteEntry, loadEntries, logOut } from '@/lib/store';
 import AuthPage from '@/pages/auth';
-import HomePage from '@/pages/home';
-import LogPage from '@/pages/log';
-import NotFound from '@/pages/not-found';
-import SongPage from '@/pages/song';
-import SongsPage from '@/pages/songs';
 
-function Pages() {
-  const [location] = useLocation();
-  const search = useSearch();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [location]);
-  return (
-    <ErrorBoundary resetKey={location}>
-      <Switch>
-        <Route path="/" component={HomePage} />
-        <Route path="/log">
-          <LogPage key={search} />
-        </Route>
-        <Route path="/songs" component={SongsPage} />
-        <Route path="/songs/:key" component={SongPage} />
-        <Route component={NotFound} />
-      </Switch>
-    </ErrorBoundary>
-  );
-}
-
+// The downloadable app: accounts and scores stay on this computer.
 function Session() {
   const [user, setUser] = useState(currentUser);
   const [, navigate] = useLocation();
@@ -52,7 +29,26 @@ function Session() {
   };
 
   return (
-    <JournalProvider key={user} user={user} onLogOut={leave}>
+    <JournalProvider
+      key={user}
+      user={user}
+      initial={loadEntries(user)}
+      backend={{
+        add: async (input) => addEntry(user, input),
+        remove: async (id) => deleteEntry(user, id),
+      }}
+      menu={
+        <button
+          type="button"
+          onClick={() => downloadScores(loadEntries(user))}
+          className="flex min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg px-2 text-sm font-medium hover:bg-sidebar-accent"
+          data-testid="button-export"
+        >
+          <Download className="size-4" aria-hidden /> Export scores
+        </button>
+      }
+      onLogOut={leave}
+    >
       <Shell>
         <Pages />
       </Shell>

@@ -67,10 +67,10 @@ export default function SongPage() {
     );
   }
 
-  const confirmDelete = () => {
+  const confirmDelete = async () => {
     if (!doomed) return;
     try {
-      remove(doomed.id);
+      await remove(doomed.id);
       toast({ title: 'Score deleted' });
       if (chart.plays === 1) navigate('/songs', { replace: true });
     } catch (e) {

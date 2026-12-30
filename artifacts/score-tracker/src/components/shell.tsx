@@ -12,7 +12,7 @@ const NAV = [
 
 export function Shell({ children }: { children: ReactNode }) {
   const [location] = useLocation();
-  const { user, logOut, requestLog } = useJournal();
+  const { user, logOut, requestLog, menu } = useJournal();
 
   return (
     <div className="min-h-[100dvh] md:grid md:grid-cols-[232px_minmax(0,1fr)]">
@@ -58,11 +58,12 @@ export function Shell({ children }: { children: ReactNode }) {
             })}
           </nav>
 
-          <div className="flex min-w-0 items-center gap-2 md:mt-auto md:justify-between md:bg-sidebar">
+          <div className="flex min-w-0 flex-wrap items-center gap-2 md:mt-auto md:justify-between md:bg-sidebar">
             <span className="hidden min-w-0 sm:block">
               <span className="block text-xs opacity-75">Playing as</span>
               <span className="block max-w-32 truncate font-semibold" title={user} data-testid="text-username">{user}</span>
             </span>
+            {menu}
             <button
               type="button"
               onClick={logOut}

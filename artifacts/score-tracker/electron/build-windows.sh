@@ -16,7 +16,7 @@ mkdir -p "$CACHE" "$ROOT/downloads"
 [ -f "$CACHE/$ASSET" ] || curl -fsSL -o "$CACHE/$ASSET" "$BASE/$ASSET"
 curl -fsSL "$BASE/SHASUMS256.txt" | grep -F "*$ASSET" | (cd "$CACHE" && sha256sum -c -)
 
-PORT=1 BASE_PATH=/ NODE_ENV=production pnpm run build
+VITE_DESKTOP=1 PORT=1 BASE_PATH=/ NODE_ENV=production pnpm run build
 
 rm -rf "$CACHE/stage"
 mkdir -p "$STAGE"

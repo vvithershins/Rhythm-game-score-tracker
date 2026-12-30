@@ -119,9 +119,9 @@ function canonical(value: string, existing: string[]) {
   return existing.find((e) => norm(e) === norm(v)) ?? v;
 }
 
-export function addEntry(user: string, input: NewEntry): Entry {
-  const all = loadEntries(user);
-  const entry: Entry = {
+/** Tidies a new score and reuses earlier spellings of its names. */
+export function tidy(all: Entry[], input: NewEntry): NewEntry {
+  return {
     ...input,
     game: canonical(input.game, all.map((e) => e.game)),
     instrument: canonical(input.instrument, all.map((e) => e.instrument)),
@@ -129,9 +129,12 @@ export function addEntry(user: string, input: NewEntry): Entry {
     artist: canonical(input.artist, all.map((e) => e.artist)),
     song: canonical(input.song, all.map((e) => e.song)),
     notes: input.notes.trim(),
-    id: crypto.randomUUID(),
-    playedAt: new Date().toISOString(),
   };
+}
+
+export function addEntry(user: string, input: NewEntry): Entry {
+  const all = loadEntries(user);
+  const entry: Entry = { ...tidy(all, input), id: crypto.randomUUID(), playedAt: new Date().toISOString() };
   write(entriesKey(user), [...all, entry]);
   return entry;
 }

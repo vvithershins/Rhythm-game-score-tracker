@@ -1,6 +1,6 @@
 # Rhythm Score Tracker
 
-Offline rhythm game high score tracker, shipped to the user as a Windows installer.
+Rhythm game score tracker: an offline Windows app plus a website with online accounts.
 
 ## Run & Operate
 
@@ -26,7 +26,7 @@ _Populate as you build — short repo map plus pointers to the source-of-truth f
 
 ## Architecture decisions
 
-- No server or database: all data is in the browser storage of the app (`artifacts/score-tracker/src/lib/store.ts`). The user asked for local accounts.
+- Two builds from one frontend: the Windows app (`VITE_DESKTOP=1`) keeps accounts and scores in local storage (`src/lib/store.ts`); the website uses Clerk sign-in and server-stored scores (`src/online/`). Scores move from desktop to web by file export and upload.
 - Changing storage keys or the `app://local` origin would orphan users' saved scores.
 
 ## Product

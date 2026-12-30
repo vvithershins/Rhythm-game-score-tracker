@@ -139,10 +139,10 @@ function ScoreForm({ prefill, onSaved }: { prefill: Chart | undefined; onSaved: 
     keepIfListed('difficulty', options(entries, 'difficulty', { game, instrument: next }));
   };
 
-  const submit = form.handleSubmit((values) => {
+  const submit = form.handleSubmit(async (values) => {
     setError('');
     try {
-      const entry = add({
+      const entry = await add({
         ...values,
         percent: Number(parsePercent(values.percent)),
         score: Number(parseWhole(values.score)),
@@ -348,7 +348,7 @@ function ScoreForm({ prefill, onSaved }: { prefill: Chart | undefined; onSaved: 
                 The score was not saved. {error}
               </p>
             )}
-            <button type="submit" className="pad pad-hot w-full text-base sm:w-auto sm:px-10" data-testid="button-save-score">
+            <button type="submit" disabled={form.formState.isSubmitting} className="pad pad-hot w-full text-base sm:w-auto sm:px-10" data-testid="button-save-score">
               Save score
             </button>
           </form>
