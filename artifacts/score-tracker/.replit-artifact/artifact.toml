@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Rhythm Score Tracker"
+description = "An offline rhythm game high score tracker with local accounts, score history, progress graphs and practice recommendations, packaged as a downloadable desktop app."
+version = "1.0.0"
+id = "artifacts/score-tracker"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25094
+
+[services.development]
+run = "pnpm --filter @workspace/score-tracker run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/score-tracker", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/score-tracker/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25094"
+BASE_PATH = "/"

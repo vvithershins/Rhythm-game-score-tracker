@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "2yVtdHmLvN14X-JC_HSx1"
+uri = "file://downloads/Rhythm-Score-Tracker-Setup.exe"
+type = "unspecified"
+title = "Rhythm-Score-Tracker-Setup.exe"
+description = "Installer for 64-bit Windows. Run it to install Rhythm Score Tracker with a desktop shortcut."
+logical_id = "e0a48630-db14-425a-8398-1a1acb20f27b"
+content_hash = "sha256:94a1b995406e8b93daa00e57f622c8581b3522bfef2299ec2af86ae19295b5c8"
+size = 98994950
+mtime_ms = 1798593751832
+storage_uri = "gcs://replit-rams-assets-riker/rams/assets/repl:3e905fad-e871-4103-a168-d3ea35f35c95/e0a48630-db14-425a-8398-1a1acb20f27b/e182b2bf-94bc-488d-91a9-f81cf6ffd6ad"
+storage_version_token = "1798593760467603"
+content_type = "application/octet-stream"
