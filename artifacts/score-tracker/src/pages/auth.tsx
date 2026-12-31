@@ -1,10 +1,10 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
 import { HardDrive } from 'lucide-react';
 import { message } from '@/lib/format';
 import { createAccount, listAccounts, logIn } from '@/lib/store';
 import { cn } from '@/lib/utils';
 
-export default function AuthPage({ onEnter }: { onEnter: (user: string) => void }) {
+export default function AuthPage({ onEnter, online }: { onEnter: (user: string) => void; online?: ReactNode }) {
   const [accounts] = useState(listAccounts);
   const [creating, setCreating] = useState(accounts.length === 0);
   const [username, setUsername] = useState(accounts.length === 1 ? accounts[0] : '');
@@ -52,6 +52,7 @@ export default function AuthPage({ onEnter }: { onEnter: (user: string) => void 
 
       <main className="flex items-center justify-center px-5 py-9 sm:px-10">
         <div className="w-full max-w-md">
+          {online}
           <h2 className="font-display text-3xl">{creating ? 'Set up your journal' : 'Welcome back'}</h2>
           <p className="mt-2 text-muted-foreground">
             {creating
@@ -148,7 +149,7 @@ export default function AuthPage({ onEnter }: { onEnter: (user: string) => void 
           <p className="mt-6 flex gap-3 border-t-2 pt-5 text-sm leading-relaxed text-muted-foreground">
             <HardDrive className="mt-0.5 size-5 shrink-0" aria-hidden />
             <span>
-              Your account and scores live only on this computer. There is no reset, so a forgotten password
+              A local account and its scores live only on this computer. There is no reset, so a forgotten password
               cannot be recovered. You stay logged in until you log out.
             </span>
           </p>

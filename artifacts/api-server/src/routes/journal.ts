@@ -1,23 +1,12 @@
-import { Router, type IRouter, type RequestHandler } from "express";
-import { getAuth } from "@clerk/express";
+import { Router, type IRouter, } from "express";
 import { and, asc, eq } from "drizzle-orm";
 import { db, profilesTable, scoresTable } from "@workspace/db";
 import { CreateScoreBody, DeleteScoreParams, ImportScoresBody, SaveProfileBody } from "@workspace/api-zod";
+import { requireAuth } from "../lib/auth";
 
 const router: IRouter = Router();
 
 // Every query below is limited to the signed-in player's own rows.
-const requireAuth: RequestHandler = (req, res, next) => {
-  const auth = getAuth(req);
-  const userId = (auth?.sessionClaims?.userId as string | undefined) || auth?.userId;
-  if (!userId) {
-    res.status(401).json({ error: "Please sign in." });
-    return;
-  }
-  res.locals.userId = userId;
-  next();
-};
-
 const publicScore = ({ userId: _, ...score }: typeof scoresTable.$inferSelect) => score;
 
 router.get("/me", requireAuth, async (_req, res) => {

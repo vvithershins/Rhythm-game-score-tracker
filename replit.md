@@ -26,7 +26,8 @@ _Populate as you build — short repo map plus pointers to the source-of-truth f
 
 ## Architecture decisions
 
-- Two builds from one frontend: the Windows app (`VITE_DESKTOP=1`) keeps accounts and scores in local storage (`src/lib/store.ts`); the website uses Clerk sign-in and server-stored scores (`src/online/`). Scores move from desktop to web by file export and upload.
+- Two builds from one frontend: the Windows app (`VITE_DESKTOP=1`) keeps accounts and scores in local storage (`src/lib/store.ts`); the website uses Clerk sign-in and server-stored scores (`src/online/`). Scores move from local accounts by file export and upload.
+- The desktop app can also use online accounts: browser approval at `/link` gives it a token, and `electron/main.cjs` forwards `/api` to the published site (`SERVER_URL` in the build script, default https://scoretrax.replit.app). Server changes need a republish to reach installed apps.
 - Changing storage keys or the `app://local` origin would orphan users' saved scores.
 
 ## Product

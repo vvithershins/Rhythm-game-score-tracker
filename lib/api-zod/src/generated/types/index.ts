@@ -6,6 +6,10 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from './deviceApproval';
+export * from './devicePoll';
+export * from './deviceStart';
+export * from './deviceToken';
 export * from './healthStatus';
 export * from './importResult';
 export * from './profile';

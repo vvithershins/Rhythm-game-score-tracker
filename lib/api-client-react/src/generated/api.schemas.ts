@@ -5,6 +5,32 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+export interface DeviceStart {
+  deviceCode: string;
+  userCode: string;
+}
+
+export interface DeviceApproval {
+  /**
+     * @minLength 8
+     * @maxLength 8
+     */
+  userCode: string;
+}
+
+export interface DevicePoll {
+  /**
+     * @minLength 1
+     * @maxLength 100
+     */
+  deviceCode: string;
+}
+
+export interface DeviceToken {
+  /** @nullable */
+  token: string | null;
+}
+
 export interface Profile {
   /** @nullable */
   username: string | null;

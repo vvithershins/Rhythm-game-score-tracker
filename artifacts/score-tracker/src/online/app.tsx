@@ -1,17 +1,9 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { ClerkProvider, Show, SignIn, SignUp, useClerk, useUser } from '@clerk/react';
 import { publishableKeyFromHost } from '@clerk/react/internal';
 import { Link, Redirect, Route, Router as WouterRouter, Switch, useLocation } from 'wouter';
-import { Settings } from 'lucide-react';
-import { createScore, deleteScore, getProfile, listScores } from '@workspace/api-client-react';
-import { Pages } from '@/components/pages';
-import { Shell } from '@/components/shell';
 import { Toaster } from '@/components/ui/toaster';
-import { message } from '@/lib/format';
-import { JournalProvider, type Backend } from '@/lib/journal';
-import { tidy, type Entry } from '@/lib/store';
-import AccountPage from './account';
-import { UsernameForm } from './username-form';
+import { Centered, OnlineJournal } from './journal';
+import LinkPage from './link';
 
 const clerkPubKey = publishableKeyFromHost(window.location.hostname, import.meta.env.VITE_CLERK_PUBLISHABLE_KEY);
 const clerkProxyUrl = import.meta.env.VITE_CLERK_PROXY_URL;
@@ -39,15 +31,6 @@ const appearance = {
   },
 };
 
-const backend: Backend = {
-  add: (input, all) => createScore(tidy(all, input)),
-  remove: (id) => deleteScore(id),
-};
-
-const Centered = ({ children }: { children: ReactNode }) => (
-  <main className="flex min-h-[100dvh] flex-col items-center justify-center gap-5 px-5 py-9">{children}</main>
-);
-
 function Landing() {
   return (
     <div className="min-h-[100dvh] md:grid md:grid-cols-[1.1fr_1fr]">
@@ -69,87 +52,22 @@ function Landing() {
   );
 }
 
-function OnlineJournal() {
-  const { signOut } = useClerk();
-  const [location] = useLocation();
-  const [data, setData] = useState<{ username: string | null; entries: Entry[] }>();
-  const [error, setError] = useState('');
-  const logOut = () => void signOut({ redirectUrl: basePath || '/' });
-
-  const load = useCallback(async () => {
-    setError('');
-    try {
-      const [profile, entries] = await Promise.all([getProfile(), listScores()]);
-      setData({ username: profile.username, entries });
-    } catch (e) {
-      setError(message(e));
-    }
-  }, []);
-  useEffect(() => {
-    void load();
-  }, [load]);
-
-  if (!data) {
-    return (
-      <Centered>
-        {error ? (
-          <>
-            <p role="alert">Your scores could not be loaded. {error}</p>
-            <button type="button" className="pad pad-hot" onClick={() => void load()}>Try again</button>
-            <button type="button" className="pad pad-plain" onClick={logOut}>Log out</button>
-          </>
-        ) : (
-          <p role="status">Loading your scores</p>
-        )}
-      </Centered>
-    );
-  }
-
-  const rename = (username: string) => setData((d) => d && { ...d, username });
-
-  if (!data.username) {
-    return (
-      <Centered>
-        <div className="w-full max-w-sm">
-          <h1 className="mb-6 font-display text-3xl">Choose your username</h1>
-          <UsernameForm label="Continue" onSaved={rename} />
-        </div>
-      </Centered>
-    );
-  }
-
-  return (
-    <JournalProvider
-      user={data.username}
-      initial={data.entries}
-      backend={backend}
-      onLogOut={logOut}
-      menu={
-        <Link
-          href="/account"
-          aria-current={location === '/account' ? 'page' : undefined}
-          className="flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm font-medium hover:bg-sidebar-accent"
-          data-testid="link-account"
-        >
-          <Settings className="size-4" aria-hidden /> Account
-        </Link>
-      }
-    >
-      <Shell>
-        <Pages>
-          <Route path="/account">
-            <AccountPage onRename={rename} />
-          </Route>
-        </Pages>
-      </Shell>
-    </JournalProvider>
-  );
+/** Sends a signed-out player to sign in, then back to the desktop approval page. */
+function SignInToLink() {
+  return <Redirect to={`/sign-in?redirect_url=${encodeURIComponent(window.location.href)}`} />;
 }
 
 function SignedIn() {
   const { user } = useUser();
+  const { signOut } = useClerk();
   // Keyed so one player's scores never carry over to the next.
-  return <OnlineJournal key={user?.id} />;
+  return (
+    <OnlineJournal key={user?.id} logOut={() => void signOut({ redirectUrl: basePath || '/' })}>
+      <Route path="/link">
+        <LinkPage />
+      </Route>
+    </OnlineJournal>
+  );
 }
 
 function Routes() {
@@ -186,6 +104,7 @@ function Routes() {
           <Show when="signed-out">
             <Switch>
               <Route path="/" component={Landing} />
+              <Route path="/link" component={SignInToLink} />
               <Route>
                 <Redirect to="/" />
               </Route>

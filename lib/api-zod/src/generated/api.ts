@@ -280,3 +280,38 @@ export const DeleteScoreParams = zod.object({
 export const DeleteScoreResponse = zod.void()
 
 
+export const StartDeviceLoginResponse = zod.object({
+  "deviceCode": zod.string(),
+  "userCode": zod.string()
+})
+
+
+export const approveDeviceLoginBodyUserCodeMin = 8;
+export const approveDeviceLoginBodyUserCodeMax = 8;
+
+
+
+export const ApproveDeviceLoginBody = zod.object({
+  "userCode": zod.string().min(approveDeviceLoginBodyUserCodeMin).max(approveDeviceLoginBodyUserCodeMax)
+})
+
+export const ApproveDeviceLoginResponse = zod.void()
+
+
+export const pollDeviceLoginBodyDeviceCodeMin = 1;
+export const pollDeviceLoginBodyDeviceCodeMax = 100;
+
+
+
+export const PollDeviceLoginBody = zod.object({
+  "deviceCode": zod.string().min(pollDeviceLoginBodyDeviceCodeMin).max(pollDeviceLoginBodyDeviceCodeMax)
+})
+
+export const PollDeviceLoginResponse = zod.object({
+  "token": zod.string().nullable()
+})
+
+
+export const EndDeviceLoginResponse = zod.void()
+
+

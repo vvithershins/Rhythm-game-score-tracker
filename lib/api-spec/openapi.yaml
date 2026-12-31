@@ -92,8 +92,69 @@ paths:
       responses:
         "204":
           description: Deleted
+  /device/start:
+    post:
+      operationId: startDeviceLogin
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/DeviceStart" }
+  /device/approve:
+    post:
+      operationId: approveDeviceLogin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/DeviceApproval" }
+      responses:
+        "204":
+          description: Approved
+  /device/poll:
+    post:
+      operationId: pollDeviceLogin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/DevicePoll" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/DeviceToken" }
+  /device/logout:
+    post:
+      operationId: endDeviceLogin
+      responses:
+        "204":
+          description: Signed out
 components:
   schemas:
+    DeviceStart:
+      type: object
+      properties:
+        deviceCode: { type: string }
+        userCode: { type: string }
+      required: [deviceCode, userCode]
+    DeviceApproval:
+      type: object
+      properties:
+        userCode: { type: string, minLength: 8, maxLength: 8 }
+      required: [userCode]
+    DevicePoll:
+      type: object
+      properties:
+        deviceCode: { type: string, minLength: 1, maxLength: 100 }
+      required: [deviceCode]
+    DeviceToken:
+      type: object
+      properties:
+        token: { type: ["string", "null"] }
+      required: [token]
     Profile:
       type: object
       properties:

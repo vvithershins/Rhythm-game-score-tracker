@@ -1,10 +1,12 @@
 import { Router, type IRouter } from "express";
 import healthRouter from "./health";
 import journalRouter from "./journal";
+import deviceRouter from "./device";
 
 const router: IRouter = Router();
 
 router.use(healthRouter);
 router.use(journalRouter);
+router.use(deviceRouter);
 
 export default router;

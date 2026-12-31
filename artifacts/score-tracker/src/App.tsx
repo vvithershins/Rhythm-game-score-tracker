@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Router as WouterRouter, useLocation } from 'wouter';
 import { Download } from 'lucide-react';
 import { Pages } from '@/components/pages';
@@ -10,13 +10,17 @@ import { message } from '@/lib/format';
 import { JournalProvider } from '@/lib/journal';
 import { addEntry, currentUser, deleteEntry, loadEntries, logOut } from '@/lib/store';
 import AuthPage from '@/pages/auth';
+import { hasOnlineSession, OnlineDesktop, OnlineSignIn } from '@/online/desktop';
 
-// The downloadable app: accounts and scores stay on this computer.
+// The downloadable app: local accounts, or the player's online account.
 function Session() {
   const [user, setUser] = useState(currentUser);
   const [, navigate] = useLocation();
+  const [online, setOnline] = useState(hasOnlineSession);
+  const signedIn = useCallback(() => setOnline(true), []);
 
-  if (!user) return <AuthPage onEnter={setUser} />;
+  if (online) return <OnlineDesktop onSignedOut={() => setOnline(false)} />;
+  if (!user) return <AuthPage onEnter={setUser} online={<OnlineSignIn onSignedIn={signedIn} />} />;
 
   const leave = () => {
     try {

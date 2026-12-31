@@ -5,6 +5,8 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 
 const root = path.join(__dirname, 'web');
+// Written into package.json by build-windows.sh.
+const server = require('./package.json').server;
 
 // A fixed origin keeps saved data in the same place across app updates.
 protocol.registerSchemesAsPrivileged([
@@ -41,8 +43,21 @@ if (!app.requestSingleInstanceLock()) {
   });
   app.whenReady().then(() => {
     Menu.setApplicationMenu(null);
-    protocol.handle('app', (request) => {
-      const { pathname } = new URL(request.url);
+    protocol.handle('app', async (request) => {
+      const { pathname, search } = new URL(request.url);
+      if (pathname.startsWith('/api/')) {
+        const headers = {};
+        for (const name of ['accept', 'authorization', 'content-type']) {
+          const value = request.headers.get(name);
+          if (value) headers[name] = value;
+        }
+        const body = ['GET', 'HEAD'].includes(request.method) ? undefined : await request.arrayBuffer();
+        try {
+          return await net.fetch(server + pathname + search, { method: request.method, headers, body });
+        } catch {
+          return Response.json({ error: 'No internet connection.' }, { status: 503 });
+        }
+      }
       let file = path.join(root, decodeURIComponent(pathname));
       // App routes (and anything outside the app folder) get the main page.
       if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {

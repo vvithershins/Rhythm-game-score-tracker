@@ -16,7 +16,9 @@ mkdir -p "$CACHE" "$ROOT/downloads"
 [ -f "$CACHE/$ASSET" ] || curl -fsSL -o "$CACHE/$ASSET" "$BASE/$ASSET"
 curl -fsSL "$BASE/SHASUMS256.txt" | grep -F "*$ASSET" | (cd "$CACHE" && sha256sum -c -)
 
-VITE_DESKTOP=1 PORT=1 BASE_PATH=/ NODE_ENV=production pnpm run build
+SERVER_URL=${SERVER_URL:-https://scoretrax.replit.app}
+
+VITE_SERVER_URL="$SERVER_URL" VITE_DESKTOP=1 PORT=1 BASE_PATH=/ NODE_ENV=production pnpm run build
 
 rm -rf "$CACHE/stage"
 mkdir -p "$STAGE"
@@ -29,7 +31,7 @@ rm -f "$STAGE/dxcompiler.dll" "$STAGE/dxil.dll"
 mkdir -p "$STAGE/resources/app"
 cp electron/main.cjs "$STAGE/resources/app/"
 cp -r dist/public "$STAGE/resources/app/web"
-printf '{"name":"rhythm-score-tracker","productName":"Rhythm Score Tracker","version":"1.0.0","main":"main.cjs"}\n' \
+printf '{"name":"rhythm-score-tracker","productName":"Rhythm Score Tracker","version":"1.1.0","main":"main.cjs","server":"%s"}\n' "$SERVER_URL" \
   > "$STAGE/resources/app/package.json"
 
 rm -f "$OUT"

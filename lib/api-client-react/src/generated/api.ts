@@ -25,6 +25,10 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  DeviceApproval,
+  DevicePoll,
+  DeviceStart,
+  DeviceToken,
   HealthStatus,
   ImportResult,
   Profile,
@@ -653,5 +657,277 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getDeleteScoreMutationOptions(options), queryClient);
+    }
+
+export const getStartDeviceLoginUrl = () => {
+
+
+
+
+  return `/api/device/start`
+}
+
+export const startDeviceLogin = async ( options?: Parameters<typeof customFetch>[1]): Promise<DeviceStart> => {
+
+  return customFetch<DeviceStart>(getStartDeviceLoginUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getStartDeviceLoginMutationKey = () => ['startDeviceLogin'] as const;
+
+export const getStartDeviceLoginMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof startDeviceLogin>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof startDeviceLogin>>, TError,void, TContext> => {
+
+const mutationKey = getStartDeviceLoginMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof startDeviceLogin>>, void> = () => {
+
+
+          return  startDeviceLogin(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type StartDeviceLoginMutationResult = NonNullable<Awaited<ReturnType<typeof startDeviceLogin>>>
+
+    export type StartDeviceLoginMutationError = ErrorType<unknown>
+
+
+    export const useStartDeviceLogin = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof startDeviceLogin>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof startDeviceLogin>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getStartDeviceLoginMutationOptions(options), queryClient);
+    }
+
+export const getApproveDeviceLoginUrl = () => {
+
+
+
+
+  return `/api/device/approve`
+}
+
+export const approveDeviceLogin = async (deviceApproval: DeviceApproval, options?: Parameters<typeof customFetch>[1]): Promise<void> => {
+
+  return customFetch<void>(getApproveDeviceLoginUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(deviceApproval)
+  }
+);}
+
+
+
+
+
+export const getApproveDeviceLoginMutationKey = () => ['approveDeviceLogin'] as const;
+
+export const getApproveDeviceLoginMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof approveDeviceLogin>>, TError,ApproveDeviceLoginMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof approveDeviceLogin>>, TError,ApproveDeviceLoginMutationVariables, TContext> => {
+
+const mutationKey = getApproveDeviceLoginMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof approveDeviceLogin>>, ApproveDeviceLoginMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  approveDeviceLogin(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ApproveDeviceLoginMutationResult = NonNullable<Awaited<ReturnType<typeof approveDeviceLogin>>>
+    export type ApproveDeviceLoginMutationBody = BodyType<DeviceApproval>
+    export type ApproveDeviceLoginMutationError = ErrorType<unknown>
+    export type ApproveDeviceLoginMutationVariables = {data: BodyType<DeviceApproval>}
+
+    export const useApproveDeviceLogin = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof approveDeviceLogin>>, TError,ApproveDeviceLoginMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof approveDeviceLogin>>,
+        TError,
+        ApproveDeviceLoginMutationVariables,
+        TContext
+      > => {
+      return useMutation(getApproveDeviceLoginMutationOptions(options), queryClient);
+    }
+
+export const getPollDeviceLoginUrl = () => {
+
+
+
+
+  return `/api/device/poll`
+}
+
+export const pollDeviceLogin = async (devicePoll: DevicePoll, options?: Parameters<typeof customFetch>[1]): Promise<DeviceToken> => {
+
+  return customFetch<DeviceToken>(getPollDeviceLoginUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(devicePoll)
+  }
+);}
+
+
+
+
+
+export const getPollDeviceLoginMutationKey = () => ['pollDeviceLogin'] as const;
+
+export const getPollDeviceLoginMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof pollDeviceLogin>>, TError,PollDeviceLoginMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof pollDeviceLogin>>, TError,PollDeviceLoginMutationVariables, TContext> => {
+
+const mutationKey = getPollDeviceLoginMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof pollDeviceLogin>>, PollDeviceLoginMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  pollDeviceLogin(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PollDeviceLoginMutationResult = NonNullable<Awaited<ReturnType<typeof pollDeviceLogin>>>
+    export type PollDeviceLoginMutationBody = BodyType<DevicePoll>
+    export type PollDeviceLoginMutationError = ErrorType<unknown>
+    export type PollDeviceLoginMutationVariables = {data: BodyType<DevicePoll>}
+
+    export const usePollDeviceLogin = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof pollDeviceLogin>>, TError,PollDeviceLoginMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof pollDeviceLogin>>,
+        TError,
+        PollDeviceLoginMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPollDeviceLoginMutationOptions(options), queryClient);
+    }
+
+export const getEndDeviceLoginUrl = () => {
+
+
+
+
+  return `/api/device/logout`
+}
+
+export const endDeviceLogin = async ( options?: Parameters<typeof customFetch>[1]): Promise<void> => {
+
+  return customFetch<void>(getEndDeviceLoginUrl(),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getEndDeviceLoginMutationKey = () => ['endDeviceLogin'] as const;
+
+export const getEndDeviceLoginMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof endDeviceLogin>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof endDeviceLogin>>, TError,void, TContext> => {
+
+const mutationKey = getEndDeviceLoginMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof endDeviceLogin>>, void> = () => {
+
+
+          return  endDeviceLogin(requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type EndDeviceLoginMutationResult = NonNullable<Awaited<ReturnType<typeof endDeviceLogin>>>
+
+    export type EndDeviceLoginMutationError = ErrorType<unknown>
+
+
+    export const useEndDeviceLogin = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof endDeviceLogin>>, TError,void, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof endDeviceLogin>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getEndDeviceLoginMutationOptions(options), queryClient);
     }
 
